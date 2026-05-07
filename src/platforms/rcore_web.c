@@ -1262,6 +1262,19 @@ int InitPlatform(void)
         return -1;
     }
 
+    EMSCRIPTEN_WEBGL_CONTEXT_HANDLE ctx = emscripten_webgl_get_current_context();
+
+    if (ctx) {
+        if (!emscripten_webgl_enable_extension(ctx, "EXT_float_blend")) {
+            TRACELOG(LOG_WARNING, "WebGL: Extension EXT_float_blend is not available");
+        }
+        if (!emscripten_webgl_enable_extension(ctx, "WEBGL_color_buffer_float")) {
+            TRACELOG(LOG_WARNING, "WebGL: Extension WEBGL_color_buffer_float is not available");
+        }
+    } else {
+        TRACELOG(LOG_WARNING, "WebGL: Could not get context to enable extensions");
+    }
+
     // WARNING: glfwCreateWindow() title doesn't work with emscripten
     emscripten_set_window_title((CORE.Window.title != 0)? CORE.Window.title : " ");
 
