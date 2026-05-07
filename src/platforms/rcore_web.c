@@ -1090,7 +1090,7 @@ int InitPlatform(void)
     // glfwWindowHint(GLFW_RED_BITS, 8);             // Framebuffer red color component bits
     // glfwWindowHint(GLFW_GREEN_BITS, 8);           // Framebuffer green color component bits
     // glfwWindowHint(GLFW_BLUE_BITS, 8);            // Framebuffer blue color component bits
-    // glfwWindowHint(GLFW_ALPHA_BITS, 8);           // Framebuffer alpha color component bits
+    glfwWindowHint(GLFW_ALPHA_BITS, 0);           // Framebuffer alpha color component bits
     // glfwWindowHint(GLFW_DEPTH_BITS, 24);          // Depthbuffer bits
     // glfwWindowHint(GLFW_REFRESH_RATE, 0);         // Refresh rate for fullscreen window
     // glfwWindowHint(GLFW_CLIENT_API, GLFW_OPENGL_API); // OpenGL API to use. Alternative: GLFW_OPENGL_ES_API
@@ -1667,8 +1667,9 @@ static EM_BOOL EmscriptenResizeCallback(int eventType, const EmscriptenUiEvent *
     if (IsWindowFullscreen()) return 1;
 
     // Set current screen size
-    CORE.Window.screen.width = width;
-    CORE.Window.screen.height = height;
+    //CORE.Window.screen.width = width;
+    //CORE.Window.screen.height = height;
+    SetWindowSize(width, height);
 
     // NOTE: Postprocessing texture is not scaled to new size
 
