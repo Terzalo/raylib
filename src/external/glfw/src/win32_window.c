@@ -43,7 +43,7 @@ static DWORD getWindowStyle(const _GLFWwindow* window)
     DWORD style = WS_CLIPSIBLINGS | WS_CLIPCHILDREN;
 
     if (window->monitor)
-        style |= WS_POPUP;
+        {} // style |= WS_POPUP;
     else
     {
         style |= WS_SYSMENU | WS_MINIMIZEBOX;
@@ -56,7 +56,7 @@ static DWORD getWindowStyle(const _GLFWwindow* window)
                 style |= WS_MAXIMIZEBOX | WS_THICKFRAME;
         }
         else
-            style |= WS_POPUP;
+            {} // style |= WS_POPUP;
     }
 
     return style;
