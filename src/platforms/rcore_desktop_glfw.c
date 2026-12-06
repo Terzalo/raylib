@@ -1661,7 +1661,7 @@ int InitPlatform(void)
             if (name == NULL) {
                 name = glfwGetJoystickName(i);
             }
-            snprintf(CORE.Input.Gamepad.name[i], MAX_GAMEPAD_NAME_LENGTH, "%s", glfwGetJoystickName(i));
+            snprintf(CORE.Input.Gamepad.name[i], MAX_GAMEPAD_NAME_LENGTH, "%s", name);
         }
     }
     //----------------------------------------------------------------------------
