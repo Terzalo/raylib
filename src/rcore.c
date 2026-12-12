@@ -352,6 +352,7 @@ typedef struct CoreData {
             char currentButtonState[MAX_GAMEPADS][MAX_GAMEPAD_BUTTONS];     // Current gamepad buttons state
             char previousButtonState[MAX_GAMEPADS][MAX_GAMEPAD_BUTTONS];    // Previous gamepad buttons state
             float axisState[MAX_GAMEPADS][MAX_GAMEPAD_AXIS];                // Gamepad axis state
+            unsigned int lastInputFrame[MAX_GAMEPADS];                      // Register last gamepad that had any input
 
         } Gamepad;
     } Input;
@@ -3305,6 +3306,31 @@ bool IsGamepadButtonUp(int gamepad, int button)
 int GetGamepadButtonPressed(void)
 {
     return CORE.Input.Gamepad.lastButtonPressed;
+}
+
+// Find a recently used gamepad
+int GetRecentlyUsedGamepad(int preferredGamepad)
+{
+    unsigned int latestUpdateFrame = 0;
+    int foundGamepad = MAX_GAMEPADS;
+
+    for (int i = 0; i < MAX_GAMEPADS; i++) {
+        if (!CORE.Input.Gamepad.ready[i]) continue;
+        if (CORE.Input.Gamepad.lastInputFrame[i] >= latestUpdateFrame) {
+            latestUpdateFrame = CORE.Input.Gamepad.lastInputFrame[i];
+            foundGamepad = i;
+        }
+    }
+    
+    if (
+        preferredGamepad >= 0 && preferredGamepad < MAX_GAMEPADS
+        && CORE.Input.Gamepad.ready[preferredGamepad]
+        && CORE.Input.Gamepad.lastInputFrame[preferredGamepad] == latestUpdateFrame
+    ) {
+        return preferredGamepad;
+    } else {
+        return foundGamepad;
+    }
 }
 
 // Get gamepad axis count

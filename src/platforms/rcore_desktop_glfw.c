@@ -1228,6 +1228,7 @@ void PollInputEvents(void)
                     {
                         CORE.Input.Gamepad.currentButtonState[i][button] = 1;
                         CORE.Input.Gamepad.lastButtonPressed = button;
+                        CORE.Input.Gamepad.lastInputFrame[i] = CORE.Time.frameCounter;
                     }
                     else CORE.Input.Gamepad.currentButtonState[i][button] = 0;
                 }
@@ -1242,8 +1243,12 @@ void PollInputEvents(void)
             }
 
             // Register buttons for 2nd triggers (because GLFW doesn't count these as buttons but rather axis)
-            CORE.Input.Gamepad.currentButtonState[i][GAMEPAD_BUTTON_LEFT_TRIGGER_2] = (char)(CORE.Input.Gamepad.axisState[i][GAMEPAD_AXIS_LEFT_TRIGGER] > 0.1f);
-            CORE.Input.Gamepad.currentButtonState[i][GAMEPAD_BUTTON_RIGHT_TRIGGER_2] = (char)(CORE.Input.Gamepad.axisState[i][GAMEPAD_AXIS_RIGHT_TRIGGER] > 0.1f);
+            bool triggerDown = false;
+            triggerDown |= CORE.Input.Gamepad.currentButtonState[i][GAMEPAD_BUTTON_LEFT_TRIGGER_2] = (char)(CORE.Input.Gamepad.axisState[i][GAMEPAD_AXIS_LEFT_TRIGGER] > 0.1f);
+            triggerDown |= CORE.Input.Gamepad.currentButtonState[i][GAMEPAD_BUTTON_RIGHT_TRIGGER_2] = (char)(CORE.Input.Gamepad.axisState[i][GAMEPAD_AXIS_RIGHT_TRIGGER] > 0.1f);
+            if (triggerDown) {
+                CORE.Input.Gamepad.lastInputFrame[i] = CORE.Time.frameCounter;
+            }
 
             CORE.Input.Gamepad.axisCount[i] = GLFW_GAMEPAD_AXIS_LAST + 1;
         }
