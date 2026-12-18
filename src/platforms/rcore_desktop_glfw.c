@@ -1945,6 +1945,11 @@ static void JoystickCallback(int jid, int event)
     }
 }
 
+const char *GetGamepadUID(int gamepad)
+{
+    return glfwGetJoystickGUID(gamepad);
+}
+
 #ifdef _WIN32
 #   define WIN32_CLIPBOARD_IMPLEMENTATION
 #   include "../external/win32_clipboard.h"

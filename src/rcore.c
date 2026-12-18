@@ -3333,6 +3333,11 @@ int GetRecentlyUsedGamepad(int preferredGamepad)
     }
 }
 
+unsigned int GetGamepadLastInputFrame(int gamepad)
+{
+    return CORE.Input.Gamepad.lastInputFrame[gamepad];
+}
+
 // Get gamepad axis count
 int GetGamepadAxisCount(int gamepad)
 {
